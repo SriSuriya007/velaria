@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
 
 interface Particle {
   x: number
@@ -13,15 +13,8 @@ interface Particle {
 
 export function ParticleBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  useEffect(() => {
-    if (!mounted) return
-
     const canvas = canvasRef.current
     if (!canvas) return
 
@@ -30,6 +23,7 @@ export function ParticleBackground() {
 
     const particles: Particle[] = []
     const particleCount = 50
+    let animationId: number
 
     const resizeCanvas = () => {
       canvas.width = window.innerWidth
@@ -89,17 +83,16 @@ export function ParticleBackground() {
         })
       })
 
-      requestAnimationFrame(animate)
+      animationId = requestAnimationFrame(animate)
     }
 
     animate()
 
     return () => {
       window.removeEventListener("resize", resizeCanvas)
+      cancelAnimationFrame(animationId)
     }
-  }, [mounted])
-
-  if (!mounted) return null
+  }, [])
 
   return (
     <canvas

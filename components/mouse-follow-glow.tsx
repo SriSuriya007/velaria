@@ -4,10 +4,8 @@ import { useEffect, useState } from "react"
 
 export function MouseFollowGlow() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
     const handleMouseMove = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY })
     }
@@ -15,8 +13,6 @@ export function MouseFollowGlow() {
     window.addEventListener("mousemove", handleMouseMove)
     return () => window.removeEventListener("mousemove", handleMouseMove)
   }, [])
-
-  if (!mounted) return null
 
   return (
     <div

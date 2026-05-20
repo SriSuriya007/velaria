@@ -6,10 +6,8 @@ import { motion, AnimatePresence } from "framer-motion"
 export function LoadingScreen() {
   const [isLoading, setIsLoading] = useState(true)
   const [progress, setProgress] = useState(0)
-  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
@@ -23,8 +21,6 @@ export function LoadingScreen() {
 
     return () => clearInterval(interval)
   }, [])
-
-  if (!mounted) return null
 
   return (
     <AnimatePresence>
